@@ -1,0 +1,79 @@
+.boton-categoria {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Mantiene el texto y el ícono delante del brillo */
+.boton-categoria>span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Reflejo suave al pasar el cursor */
+.boton-categoria::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: -40%;
+    bottom: -40%;
+    left: -80%;
+    width: 45%;
+    background: linear-gradient(105deg,
+            transparent,
+            rgba(255, 255, 255, 0.28),
+            transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+}
+
+.boton-categoria:hover::before {
+    left: 140%;
+}
+
+/* Línea cobre para señalar la categoría activa */
+.boton-categoria::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    bottom: 5px;
+    left: 50%;
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--dorado);
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 0.25s ease;
+}
+
+.boton-categoria:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(43, 28, 18, 0.12);
+}
+
+.boton-categoria:hover::after,
+.boton-categoria.activo::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.boton-categoria.activo {
+    box-shadow: 0 6px 16px rgba(43, 28, 18, 0.2);
+}
+
+.boton-categoria.activo .categoria-icono {
+    color: #e3bd83;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .boton-categoria,
+    .boton-categoria::before,
+    .boton-categoria::after {
+        transition: none;
+    }
+}

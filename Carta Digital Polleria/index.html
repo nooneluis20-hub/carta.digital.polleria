@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description"
+            content="Revisa nuestra carta de platos y bebidas.">
+        <title>Carta Digital | Pollería</title>
+
+        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="stylesheet" href="css/banner.css">
+        <link rel="stylesheet" href="css/carta.css">
+        <link rel="stylesheet" href="css/efecto-luces.css">
+        <link rel="stylesheet" href="css/efecto-categorias.css">
+        <link rel="stylesheet" href="css/ubicacion.css">
+
+        <script src="js/app.js" defer></script>
+    </head>
+    <body>
+
+        <header class="barra">
+            <a class="logo" href="#inicio">
+                <img
+                    class="logo-imagen"
+                    src="BANER/logo.jpg"
+                    alt="Logo de A'LEÑA Pollería - Restaurante"
+                >
+                <span id="nombre-polleria">A'LEÑA</span>
+            </a>
+
+            <nav>
+                <a href="#carta">La carta</a>
+                <a href="#ubicacion">Ubicación</a>
+            </nav>
+
+            <a class="boton-llamar" id="enlace-llamar"
+                href="#ubicacion">Contacto</a>
+        </header>
+
+        <main>
+            <section class="banner" id="inicio">
+                <img
+                    class="banner-foto"
+                    src="BANER/baner.jpeg"
+                    alt="Horno de nuestra pollería"
+                    onerror="this.style.display='none'">
+
+                <div class="banner-sombra"></div>
+
+                <div class="banner-contenido">
+                    <p class="etiqueta">Sabor hecho al momento</p>
+                    <h1 id="titulo-banner">El sabor de un buen pollo a la
+                        brasa</h1>
+                    <p id="texto-banner">Conoce nuestros platos y bebidas.</p>
+                    <a class="boton boton-dorado" href="#carta">Ver la carta
+                        ↓</a>
+                </div>
+            </section>
+
+            <section class="seccion-carta" id="carta">
+                <div class="titulo-seccion">
+                    <p class="etiqueta etiqueta-roja">Preparado para
+                        compartir</p>
+                    <h2>Nuestra carta</h2>
+                    <p>Revisa nuestros platos y bebidas.</p>
+                </div>
+
+                <div class="categorias" id="categorias"></div>
+                <div class="productos" id="productos"></div>
+
+                <p class="nota-precios">
+                    ¿Listo para pedir? Escríbenos y preparamos tu orden al instante
+                </p>
+            </section>
+
+            <section class="seccion-ubicacion" id="ubicacion">
+                <div class="contenedor">
+                    <div class="titulo-seccion">
+                        <p class="etiqueta etiqueta-roja">Visítanos</p>
+                        <h2>Te esperamos</h2>
+                        <p id="direccion"></p>
+                    </div>
+
+                    <div class="ubicacion-contenido">
+                        <div class="mapa-contenedor">
+                            <iframe
+                                id="mapa"
+                                title="Mapa de ubicación de la pollería"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                            <a id="enlace-mapa" href="#" target="_blank"
+                                rel="noopener">
+                                Abrir en Google Maps ↗
+                            </a>
+                        </div>
+
+                        <figure class="foto-local">
+                            <img
+                                src="BANER/local.jpeg"
+                                alt="Fachada de nuestra pollería"
+                                onerror="this.style.display='none'">
+                            <figcaption>Así luce nuestro local</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="contacto">
+                        <div>
+                            <strong>¿Tienes una consulta?</strong>
+                            <p id="telefono"></p>
+                        </div>
+                        <a
+                            class="boton boton-rojo"
+                            id="enlace-whatsapp"
+                            href="#"
+                            target="_blank"
+                            rel="noopener">
+                            Escribir por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="pie">
+            <span id="nombre-polleria-pie">A' LEÑA</span>
+            <a href="#inicio">Volver arriba ↑</a>
+        </footer>
+
+    </body>
+</html>
+

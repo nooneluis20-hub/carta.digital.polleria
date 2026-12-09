@@ -1,0 +1,96 @@
+/* Anima el color del borde; la tarjeta no gira */
+@property --angulo-luz {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.producto {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+}
+
+/* Resplandor suave detrás del borde */
+.producto::before,
+.producto::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    border-radius: 9px;
+    background: conic-gradient(from var(--angulo-luz),
+            #ff4938,
+            #ff8500,
+            #ffd447,
+            #fff0a6,
+            #8fc44a,
+            #d83c83,
+            #ff4938);
+    pointer-events: none;
+    animation: recorrer-luz 4s linear infinite;
+}
+
+/* Halo exterior */
+.producto::before {
+    inset: -5px;
+    padding: 5px;
+    filter: blur(9px);
+    opacity: 0.7;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+/* Línea LED visible alrededor de la tarjeta */
+.producto::after {
+    inset: -2px;
+    padding: 2px;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
+
+/* Mantiene las fotos y el texto por encima de la luz */
+.producto-foto,
+.producto-info {
+    position: relative;
+    z-index: 1;
+}
+
+.producto-foto {
+    overflow: hidden;
+    border-radius: 4px 4px 0 0;
+}
+
+.producto-info {
+    min-height: 120px;
+    border-radius: 0 0 4px 4px;
+    background: var(--blanco);
+}
+
+@keyframes recorrer-luz {
+    to {
+        --angulo-luz: 360deg;
+    }
+}
+
+/* Deja el borde sin movimiento si la persona ha desactivado animaciones */
+@media (prefers-reduced-motion: reduce) {
+
+    .producto::before,
+    .producto::after {
+        animation: none;
+    }
+}

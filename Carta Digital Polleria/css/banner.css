@@ -1,0 +1,113 @@
+.banner {
+    position: relative;
+    min-height: 560px;
+    height: min(76vh, 740px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #21150f;
+    color: white;
+}
+
+.banner-foto,
+.banner-sombra {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-foto {
+    object-fit: cover;
+    object-position: center 52%;
+    animation: aparecer-foto 1.1s ease both;
+}
+
+.banner-sombra {
+    background:
+        linear-gradient(90deg, rgba(25, 16, 11, 0.88) 0%, rgba(25, 16, 11, 0.62) 43%, rgba(25, 16, 11, 0.08) 100%),
+        linear-gradient(0deg, rgba(25, 16, 11, 0.42), transparent 38%);
+}
+
+.banner-contenido {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, 88%);
+    margin: 0 auto;
+    padding: 20px 0 35px;
+}
+
+.banner-contenido .etiqueta {
+    padding-left: 13px;
+    border-left: 2px solid var(--dorado);
+}
+
+.banner-contenido h1 {
+    max-width: 690px;
+    margin: 20px 0 16px;
+    color: #fffaf2;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(46px, 7.4vw, 84px);
+    font-weight: normal;
+    letter-spacing: -2.5px;
+    line-height: 0.99;
+    text-wrap: balance;
+}
+
+.banner-contenido>p:not(.etiqueta) {
+    max-width: 470px;
+    margin: 0 0 29px;
+    color: rgba(255, 250, 242, 0.84);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.banner-contenido .boton {
+    min-width: 165px;
+}
+
+@keyframes aparecer-foto {
+    from {
+        opacity: 0.7;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 640px) {
+    .banner {
+        min-height: 570px;
+        height: 76vh;
+        max-height: 720px;
+    }
+
+    .banner-foto {
+        object-position: 59% center;
+    }
+
+    .banner-sombra {
+        background:
+            linear-gradient(90deg, rgba(25, 16, 11, 0.78), rgba(25, 16, 11, 0.34)),
+            linear-gradient(0deg, rgba(25, 16, 11, 0.48), transparent 62%);
+    }
+
+    .banner-contenido {
+        width: 88%;
+        padding-bottom: 15px;
+    }
+
+    .banner-contenido h1 {
+        max-width: 530px;
+        font-size: clamp(45px, 12vw, 66px);
+        letter-spacing: -1.5px;
+    }
+
+    .banner-contenido>p:not(.etiqueta) {
+        max-width: 350px;
+        font-size: 14px;
+    }
+}
