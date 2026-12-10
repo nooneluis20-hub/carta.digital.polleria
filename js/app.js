@@ -276,10 +276,10 @@ const productos = [
         imagen: "PLATOS/porcion-papas.jpeg"
     },
     {
-        nombre: "Porción de arroz chaufa",
+        nombre: "Porción de arroz",
         categoria: "Guarniciones",
         incluye: [
-            "Arroz chaufa",
+            "Arroz blanco",
         ],
         precio: "5.00",
         imagen: "PLATOS/porcion-arroz.jpeg"
