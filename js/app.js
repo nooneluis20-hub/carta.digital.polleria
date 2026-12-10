@@ -150,7 +150,7 @@ const productos = [
         nombre: "Mixto Arroz chaufa con Lomo saltado",
         categoria: "Platos",
         incluye: [
-            "+1 Baso de Refresco",
+            "+1 vaso de Refresco",
         ],
         precio: "14.00",
         imagen: "PLATOS/chaufa-lomo.jpg"
@@ -229,7 +229,7 @@ const productos = [
         nombre: "Salchipapas",
         categoria: "Platos",
         incluye: [
-            "+1 baso de refresco",
+            "+1 vaso de refresco",
         ],
         precio: "12.00",
         imagen: "PLATOS/salchipapas.jpg"
@@ -242,7 +242,7 @@ const productos = [
             "Salchipapas clasica",
             "ensalada",
             "cremas",
-            "+1 baso de refresco",
+            "+1 vaso de refresco",
         ],
         precio: "17.00",
         imagen: "PLATOS/salchibrasa.jpeg"
@@ -282,7 +282,7 @@ const productos = [
             "Arroz chaufa",
         ],
         precio: "5.00",
-        imagen: "PLATOS/porcion-chaufa.jpeg"
+        imagen: "PLATOS/porcion-arroz.jpeg"
     },
     {
         nombre: "Porción de ensalada",
